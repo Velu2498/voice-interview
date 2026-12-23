@@ -1,0 +1,118 @@
+:root {
+  --ink: #1d2b3a;
+  --muted: #5a6877;
+  --line: #cdd5dd;
+  --paper: #f7f9fb;
+  --listening: #0f6b57;
+  --thinking: #8a5a12;
+  --speaking: #2b4a9b;
+  --alert: #a3262a;
+  --room: var(--ink);
+}
+[data-state="listening"] { --room: var(--listening); }
+[data-state="thinking"] { --room: var(--thinking); }
+[data-state="speaking"] { --room: var(--speaking); }
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  display: grid;
+  grid-template-columns: minmax(18rem, 2fr) 3fr;
+  height: 100dvh;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1.0625rem/1.55 Seravek, "Gill Sans Nova", Ubuntu, Calibri, "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+/* The room: its colour is the interviewer's state. */
+.room {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  color: #fff;
+  background: var(--room);
+  transition: background-color .35s;
+}
+h1 { font-size: 1.25rem; font-weight: 600; }
+.presence { margin: auto; text-align: center; }
+#state { margin-top: 2.5rem; font-size: 2.25rem; font-weight: 600; line-height: 1.15; }
+#hint { min-height: 1.6em; margin-top: .5rem; }
+
+.pulse { position: relative; width: 9rem; height: 9rem; margin: 0 auto; }
+.pulse > * { position: absolute; inset: 0; border-radius: 50%; background: #fff; }
+.pulse i { opacity: .16; }
+.pulse b { inset: 30%; }
+.pulse i:first-child { inset: 16%; opacity: .24; }
+[data-state="listening"] .pulse i { animation: pulse 2.4s ease-in-out infinite; }
+[data-state="thinking"] .pulse b { animation: pulse 1.1s ease-in-out infinite; }
+[data-state="speaking"] .pulse i { animation: pulse .8s ease-in-out infinite; }
+.pulse i:first-child { animation-delay: -.3s !important; }
+@keyframes pulse { 50% { transform: scale(1.18); } }
+
+.controls { display: none; gap: .75rem; }
+[data-view="call"] .controls { display: flex; }
+
+/* Controls */
+button, input { font: inherit; color: inherit; }
+button {
+  padding: .7rem 1.25rem;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+button:disabled { opacity: .55; cursor: default; }
+.controls button { flex: 1; }
+.controls [aria-pressed="true"] { color: var(--room); background: #fff; }
+#start, #download { color: #fff; background: var(--ink); border-color: var(--ink); }
+:focus-visible { outline: 3px solid var(--speaking); outline-offset: 3px; }
+.room :focus-visible { outline-color: #fff; }
+
+main { display: flex; flex-direction: column; min-height: 0; padding: 2rem clamp(1.5rem, 5vw, 4.5rem); }
+
+/* Setup */
+#setup { width: 100%; max-width: 30rem; margin: auto 0; }
+#setup > label, legend { display: block; margin-bottom: .6rem; padding: 0; font-weight: 600; }
+#role { width: 100%; padding: .7rem .9rem; border: 1px solid var(--muted); border-radius: 6px; background: #fff; }
+#role::placeholder { color: var(--muted); }
+fieldset { margin-top: 1.9rem; padding: 0; border: 0; }
+.options { display: flex; border: 1px solid var(--muted); border-radius: 6px; background: #fff; overflow: hidden; }
+.options label { flex: 1; text-align: center; cursor: pointer; }
+.options label + label { border-left: 1px solid var(--line); }
+.options input { position: absolute; opacity: 0; }
+.options span { display: block; padding: .7rem .5rem; }
+.options :checked + span { color: #fff; background: var(--ink); }
+.options :focus-visible + span { outline: 3px solid var(--speaking); outline-offset: -3px; }
+#start { margin-top: 2.25rem; }
+#error { max-width: 36rem; margin-bottom: 1rem; color: var(--alert); font-weight: 600; }
+
+/* Transcript */
+#record { display: none; flex: 1; flex-direction: column; min-height: 0; }
+[data-view="call"] #record, [data-view="done"] #record { display: flex; }
+[data-view="call"] #setup, [data-view="done"] #setup { display: none; }
+h2 { font-size: 1.25rem; font-weight: 600; }
+#transcript { flex: 1; min-height: 0; margin-top: 1.25rem; padding: 0; overflow-y: auto; list-style: none; }
+#transcript li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding-bottom: 1.1rem; }
+#transcript li > * { max-width: 62ch; }
+#transcript strong { font-weight: 600; color: var(--listening); }
+#transcript .interviewer strong { color: var(--speaking); }
+#transcript:empty::before { content: "The conversation will appear here as you talk."; color: var(--muted); }
+[data-view="done"] #transcript:empty::before { content: "Nothing was said in this interview."; }
+#after { display: none; flex-wrap: wrap; gap: .75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+[data-view="done"] #after { display: flex; }
+
+@media (max-width: 46rem) {
+  body { grid-template: auto 1fr / 1fr; }
+  .room { padding: 1.25rem; }
+  .presence { display: grid; grid-template-columns: auto 1fr; column-gap: 1.25rem; margin: 1.25rem 0; text-align: left; }
+  .pulse { grid-row: span 2; width: 4.5rem; height: 4.5rem; }
+  #state { margin: 0; align-self: end; font-size: 1.5rem; }
+  #hint { margin: 0; }
+  main { padding: 1.5rem 1.25rem; }
+  #setup { margin: 0; }
+  #transcript li { grid-template-columns: 1fr; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, .pulse * { animation: none !important; transition: none !important; }
+}

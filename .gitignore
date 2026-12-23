@@ -1,0 +1,7 @@
+.env
+__pycache__/
+.venv/
+node_modules/
+.DS_Store
+server/.python/
+server/python-mac.tar.gz

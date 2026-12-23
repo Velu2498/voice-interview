@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mock interview</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-view="setup" data-state="idle">
+  <section class="room">
+    <h1>Mock interview</h1>
+    <div class="presence">
+      <div class="pulse" aria-hidden="true"><i></i><i></i><b></b></div>
+      <p id="state" role="status">Ready when you are</p>
+      <p id="hint">Find a quiet spot. Headphones help.</p>
+    </div>
+    <div class="controls">
+      <button id="mute" type="button" aria-pressed="false">Mute</button>
+      <button id="end" type="button">End interview</button>
+    </div>
+  </section>
+
+  <main>
+    <form id="setup">
+      <label for="role">What role are you interviewing for?</label>
+      <input id="role" name="role" required maxlength="80" autocomplete="off" placeholder="Backend Developer">
+
+      <fieldset>
+        <legend>Experience level</legend>
+        <div class="options">
+          <label><input type="radio" name="level" value="Fresher" checked><span>Fresher</span></label>
+          <label><input type="radio" name="level" value="Mid"><span>Mid</span></label>
+          <label><input type="radio" name="level" value="Senior"><span>Senior</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Interview type</legend>
+        <div class="options">
+          <label><input type="radio" name="type" value="Technical" checked><span>Technical</span></label>
+          <label><input type="radio" name="type" value="HR"><span>HR</span></label>
+          <label><input type="radio" name="type" value="Behavioral"><span>Behavioral</span></label>
+        </div>
+      </fieldset>
+
+      <button id="start" type="submit">Start interview</button>
+    </form>
+
+    <p id="error" role="alert" hidden></p>
+
+    <section id="record" aria-labelledby="record-title">
+      <h2 id="record-title">Transcript</h2>
+      <ol id="transcript" aria-live="polite" tabindex="0"></ol>
+      <div id="after">
+        <button id="download" type="button">Download transcript</button>
+        <button id="again" type="button">Start another interview</button>
+      </div>
+    </section>
+  </main>
+
+  <audio id="voice" autoplay></audio>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

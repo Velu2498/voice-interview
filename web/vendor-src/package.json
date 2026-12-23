@@ -1,0 +1,15 @@
+{
+  "name": "pipecat-client-bundle",
+  "private": true,
+  "description": "Rebuilds ../vendor/pipecat-client.js. Only needed to update the client.",
+  "scripts": {
+    "build": "esbuild entry.js --bundle --minify --format=esm --alias:@daily-co/daily-js=./no-daily.js --legal-comments=eof --outfile=../vendor/pipecat-client.js"
+  },
+  "dependencies": {
+    "@pipecat-ai/client-js": "1.20.0",
+    "@pipecat-ai/small-webrtc-transport": "1.12.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
